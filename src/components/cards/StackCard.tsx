@@ -18,6 +18,7 @@ export interface StackCardProps {
     isExpanded?: boolean;
     active?: boolean;
     onClick?: () => void;
+    style?: React.CSSProperties;
 }
 
 export const StackCard: React.FC<StackCardProps> = ({
@@ -30,6 +31,7 @@ export const StackCard: React.FC<StackCardProps> = ({
     isExpanded,
     active,
     onClick,
+    style,
 }) => (
     <motion.div
         layout
@@ -38,14 +40,19 @@ export const StackCard: React.FC<StackCardProps> = ({
             x: isExpanded ? offsetX : 0,
             scale: isExpanded ? 1 : 0.98,
         }}
-        transition={{ type: 'spring', stiffness: 200, damping: 25 }}
+        transition={{ 
+            type: 'spring', 
+            stiffness: isExpanded ? 180 : 300, 
+            damping: isExpanded ? 20 : 35,
+            mass: 0.8
+        }}
         className={clsx(
-            'bg-white rounded-3xl border shadow-2xl cursor-pointer transition-shadow',
+            'bg-white rounded-[2rem] md:rounded-[3.5rem] border shadow-2xl cursor-pointer transition-shadow',
             active ? 'border-indigo-500 ring-4 ring-indigo-500/10' : 'border-stone-100',
             isExpanded ? 'hover:shadow-indigo-500/10' : 'hover:brightness-95',
             className
         )}
-        style={{ zIndex, height }}
+        style={{ zIndex, height, ...style }}
         onClick={onClick}
     >
         {children}

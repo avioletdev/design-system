@@ -24,3 +24,10 @@ export * from './navigation';
 
 // Skeletons
 export * from './skeletons';
+
+// Details
+export * from './details';
+export * from './pile';
+
+// Timelines
+export * from './timelines';

@@ -4,7 +4,8 @@
 
 export const fontFamily = {
   sans: ['Inter', 'system-ui', 'sans-serif'],
-} as const;
+};
+
 
 export const fontSize = {
   xs: '0.75rem',

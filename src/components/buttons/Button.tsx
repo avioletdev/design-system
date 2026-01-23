@@ -13,7 +13,7 @@ import { twMerge } from 'tailwind-merge';
 import { motion, type HTMLMotionProps } from 'framer-motion';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'ghost' | 'save' | 'cancel' | 'success';
-export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon';
+export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon' | 'premium';
 
 export interface ButtonProps extends Omit<HTMLMotionProps<'button'>, 'children'> {
     variant?: ButtonVariant;
@@ -39,6 +39,7 @@ const sizeStyles: Record<ButtonSize, string> = {
     md: 'px-6 py-2.5 text-sm',
     lg: 'px-8 py-3 text-base',
     icon: 'p-2',
+    premium: 'px-10 py-3 text-[10px] uppercase tracking-[0.2em]',
 };
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(({

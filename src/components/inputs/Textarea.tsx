@@ -4,6 +4,8 @@
 
 import React from 'react';
 import { clsx } from 'clsx';
+import { Label } from './Label';
+
 
 export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
     label?: string;
@@ -14,13 +16,13 @@ export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextArea
 export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     ({ label, error, className, required, ...props }, ref) => {
         return (
-            <div className="relative">
+            <div className={clsx("relative max-w-xl", className)}>
                 {label && (
-                    <label className="block text-sm font-medium text-stone-700 mb-1.5">
+                    <Label required={required}>
                         {label}
-                        {required && <span className="text-red-500 ml-1">*</span>}
-                    </label>
+                    </Label>
                 )}
+
                 
                 <textarea
                     ref={ref}

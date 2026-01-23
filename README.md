@@ -4,12 +4,23 @@ A reusable design system package for Mind-Full applications.
 
 ## Installation
 
-```bash
-# Local link (for development)
-npm install file:./design-system
+This is an internal package installed directly from Git:
 
-# Or from npm (when published)
-npm install @aviolet/design-system
+```bash
+npm install git+https://github.com/avioletdev/design-system.git
+```
+
+For a specific branch or tag:
+
+```bash
+npm install git+https://github.com/avioletdev/design-system.git#main
+npm install git+https://github.com/avioletdev/design-system.git#v1.0.0
+```
+
+For local development, you can link directly:
+
+```bash
+npm install file:../design-system
 ```
 
 ## Usage

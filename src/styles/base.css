@@ -5,26 +5,9 @@
  * @import '@aviolet/design-system/styles';
  */
 
-@import "tailwindcss";
-
-@theme {
-  --color-ocean-50: #f4f9fd;
-  --color-ocean-100: #e4f2fc;
-  --color-ocean-200: #c6e3f9;
-  --color-ocean-300: #9ccbf4;
-  --color-ocean-400: #72b2ee;
-  --color-ocean-500: #5a9bd5;
-  --color-ocean-600: #4a8ac2;
-
-  --color-sage-100: #eff7ef;
-  --color-sage-200: #d6ebd6;
-  --color-sage-300: #b3dab3;
-  --color-sage-400: #8ec68e;
-  --color-sage-500: #78a578;
-
-  --color-clay-100: #fbf5f5;
-  --color-clay-500: #d58a8a;
-}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 /* Base body styles */
 body {

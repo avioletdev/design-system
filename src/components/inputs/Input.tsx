@@ -6,6 +6,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { clsx } from 'clsx';
+import { Label } from './Label';
 
 export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'onChange'> {
     label?: string;
@@ -42,13 +43,13 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         }, [externalError]);
 
         return (
-            <div className="relative">
+            <div className={clsx("relative", className && className.includes('max-w-') ? '' : 'max-w-xl')}>
                 {label && (
-                    <label className="block text-sm font-medium text-stone-700 mb-1.5">
+                    <Label required={required}>
                         {label}
-                        {required && <span className="text-red-500 ml-1">*</span>}
-                    </label>
+                    </Label>
                 )}
+
                 
                 <div className="relative">
                     {leftIcon && (

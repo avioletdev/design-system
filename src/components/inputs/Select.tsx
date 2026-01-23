@@ -46,7 +46,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
         }, [externalError]);
 
         return (
-            <div className="relative">
+            <div className={clsx("relative max-w-xl", className)}>
                 {label && (
                     <label className="block text-sm font-medium text-stone-700 mb-1.5">
                         {label}

@@ -13,9 +13,14 @@ export interface ToggleProps {
     onChange: (checked: boolean) => void;
     disabled?: boolean;
     iconMode?: {
-        checkedIcon: React.ReactNode;
-        uncheckedIcon: React.ReactNode;
+        variant?: 'toggle' | 'segmented';
+        leftIcon: React.ReactNode;
+        rightIcon: React.ReactNode;
+        leftTitle?: string;
+        rightTitle?: string;
+        activeSide?: 'left' | 'right'; // Optional override, otherwise uses 'checked' state
     };
+    className?: string;
 }
 
 export const Toggle: React.FC<ToggleProps> = ({ 
@@ -23,10 +28,50 @@ export const Toggle: React.FC<ToggleProps> = ({
     checked, 
     onChange, 
     disabled,
-    iconMode
+    iconMode,
+    className
 }) => {
     if (iconMode) {
-        // Icon toggle mode
+        if (iconMode.variant === 'segmented') {
+            const activeSide = iconMode.activeSide || (checked ? 'right' : 'left');
+            
+            return (
+                <div className={clsx(
+                    "flex items-center h-8 rounded-lg border bg-white transition-all duration-200 px-1 gap-1 w-fit",
+                    activeSide === 'right' ? 'border-indigo-200' : 'border-stone-200',
+                    disabled && "opacity-50 cursor-not-allowed",
+                    className
+                )}>
+                    <button
+                        type="button"
+                        onClick={() => !disabled && onChange(false)}
+                        disabled={disabled}
+                        title={iconMode.leftTitle}
+                        className={clsx(
+                            "p-1 rounded transition-colors",
+                            activeSide === 'left' ? 'bg-indigo-100 text-indigo-600' : 'text-stone-300 hover:text-stone-400'
+                        )}
+                    >
+                        {iconMode.leftIcon}
+                    </button>
+                    <div className="w-px h-3 bg-stone-200" />
+                    <button
+                        type="button"
+                        onClick={() => !disabled && onChange(true)}
+                        disabled={disabled}
+                        title={iconMode.rightTitle}
+                        className={clsx(
+                            "p-1 rounded transition-colors",
+                            activeSide === 'right' ? 'bg-indigo-600 text-white shadow-sm' : 'text-stone-300 hover:text-stone-400'
+                        )}
+                    >
+                        {iconMode.rightIcon}
+                    </button>
+                </div>
+            );
+        }
+
+        // Standard icon toggle mode
         return (
             <button
                 type="button"
@@ -38,10 +83,11 @@ export const Toggle: React.FC<ToggleProps> = ({
                     disabled && "opacity-50 cursor-not-allowed",
                     checked 
                         ? "bg-indigo-100 text-indigo-600" 
-                        : "bg-stone-100 text-stone-400 hover:bg-stone-200 hover:text-stone-600"
+                        : "bg-stone-100 text-stone-400 hover:bg-stone-200 hover:text-stone-600",
+                    className
                 )}
             >
-                {checked ? iconMode.checkedIcon : iconMode.uncheckedIcon}
+                {checked ? iconMode.rightIcon : iconMode.leftIcon}
             </button>
         );
     }

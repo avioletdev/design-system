@@ -23,6 +23,8 @@ export interface UserMenuProps {
     email?: string;
     /** Avatar URL (falls back to initials) */
     avatarUrl?: string;
+    /** Optional secondary info in trigger (e.g. "Lvl 5") */
+    subInfo?: string;
     /** Menu action items */
     actions: UserMenuAction[];
     /** Optional stats to display */
@@ -34,6 +36,7 @@ export const UserMenu: React.FC<UserMenuProps> = ({
     name,
     email,
     avatarUrl,
+    subInfo,
     actions,
     stats,
     className,
@@ -61,23 +64,38 @@ export const UserMenu: React.FC<UserMenuProps> = ({
     }, []);
 
     return (
-        <div ref={menuRef} className={clsx('relative', className)}>
+        <div ref={menuRef} className={clsx('relative w-fit h-fit', className)}>
             {/* Trigger */}
             <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="flex items-center gap-2 p-1 rounded-full hover:bg-stone-100 transition-colors"
+                className="flex items-center gap-3 rounded-full hover:bg-stone-50 p-1 pr-4 transition-colors outline-none focus:ring-2 focus:ring-indigo-100 group border border-transparent hover:border-stone-200"
             >
-                {avatarUrl ? (
-                    <img
-                        src={avatarUrl}
-                        alt={name}
-                        className="w-8 h-8 rounded-full object-cover"
-                    />
-                ) : (
-                    <div className="w-8 h-8 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center text-xs font-bold">
-                        {initials}
-                    </div>
-                )}
+                <div className="relative">
+                    {avatarUrl ? (
+                        <div className="w-9 h-9 rounded-full bg-indigo-100 border border-indigo-200 flex items-center justify-center overflow-hidden shadow-sm group-hover:scale-105 transition-transform">
+                            <img
+                                src={avatarUrl}
+                                alt={name}
+                                className="w-full h-full object-cover"
+                            />
+                        </div>
+                    ) : (
+                        <div className="w-9 h-9 rounded-full bg-indigo-100 border border-indigo-200 flex items-center justify-center overflow-hidden text-indigo-600 shadow-sm group-hover:scale-105 transition-transform text-xs font-bold">
+                            {initials}
+                        </div>
+                    )}
+                </div>
+
+                <div className="flex flex-col items-start">
+                    <span className="text-xs font-bold text-stone-700 leading-tight">
+                        {subInfo || name.split(' ')[0]}
+                    </span>
+                    {subInfo && (
+                        <span className="text-[10px] font-medium text-stone-400 leading-tight">
+                            {name.split(' ')[0]}
+                        </span>
+                    )}
+                </div>
             </button>
 
             {/* Dropdown */}
