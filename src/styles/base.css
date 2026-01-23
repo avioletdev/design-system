@@ -1,0 +1,70 @@
+/**
+ * Base CSS for Mind-Full Design System
+ * 
+ * Import this in your app's main CSS:
+ * @import '@aviolet/design-system/styles';
+ */
+
+@import "tailwindcss";
+
+@theme {
+  --color-ocean-50: #f4f9fd;
+  --color-ocean-100: #e4f2fc;
+  --color-ocean-200: #c6e3f9;
+  --color-ocean-300: #9ccbf4;
+  --color-ocean-400: #72b2ee;
+  --color-ocean-500: #5a9bd5;
+  --color-ocean-600: #4a8ac2;
+
+  --color-sage-100: #eff7ef;
+  --color-sage-200: #d6ebd6;
+  --color-sage-300: #b3dab3;
+  --color-sage-400: #8ec68e;
+  --color-sage-500: #78a578;
+
+  --color-clay-100: #fbf5f5;
+  --color-clay-500: #d58a8a;
+}
+
+/* Base body styles */
+body {
+  @apply bg-stone-50 text-stone-800 antialiased;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Shimmer animation for loading states */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 1.5s ease-in-out;
+}
+
+/* Spring bounce animation */
+@keyframes bounce-spring {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.15);
+  }
+  50% {
+    transform: scale(0.95);
+  }
+  70% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-bounce-spring {
+  animation: bounce-spring 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
