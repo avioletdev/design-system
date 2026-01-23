@@ -6,3 +6,6 @@ export * from './DescriptionSection';
 export * from './ActionFooter';
 export * from './Section';
 export * from './TimeBudgetHeader';
+export * from './WelcomeHero';
+export * from './WizardLayout';
+export * from './ImmersiveOverlay';

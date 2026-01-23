@@ -22,6 +22,9 @@ export * from './cards';
 // Navigation
 export * from './navigation';
 
+// Onboarding
+export * from './onboarding';
+
 // Skeletons
 export * from './skeletons';
 

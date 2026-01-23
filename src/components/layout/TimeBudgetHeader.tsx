@@ -2,6 +2,7 @@ import React from 'react';
 import { Sparkles, X, Battery } from 'lucide-react';
 import clsx from 'clsx';
 import { BreakdownBar, type BreakdownBarItem } from '../feedback/BreakdownBar';
+import { Button } from '../buttons';
 
 export interface TimeBudgetHeaderProps {
     budget: {
@@ -63,9 +64,9 @@ export const TimeBudgetHeader: React.FC<TimeBudgetHeaderProps> = ({
               </h2>
               <p className="text-sm text-stone-500 mt-1">{dateStr}</p>
             </div>
-            <button onClick={onClose} className="p-2 hover:bg-white/50 rounded-full transition-colors">
+            <Button variant="ghost" size="icon" onClick={onClose} className="p-2 hover:bg-white/50 rounded-full">
               <X size={20} className="text-stone-400" />
-            </button>
+            </Button>
           </div>
 
           <div className="bg-white/80 backdrop-blur-sm rounded-xl border border-indigo-100 p-4 shadow-sm transition-all duration-300">

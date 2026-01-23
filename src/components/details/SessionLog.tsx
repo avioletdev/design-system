@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { Trash2, ListChecks } from 'lucide-react';
 import { clsx } from 'clsx';
+import { Button } from '../buttons';
 
 export interface SessionRecord {
     id: string;
@@ -103,13 +104,15 @@ export const SessionLog: React.FC<SessionLogProps> = ({
                                             )}
                                         </td>
                                         <td className='px-4 py-3.5 text-right'>
-                                            {onDeleteSession && !isCurrent && (
-                                                <button
+                                        {onDeleteSession && !isCurrent && (
+                                                <Button
+                                                    variant="ghost"
+                                                    size="icon"
                                                     onClick={() => onDeleteSession(session.id)}
-                                                    className='text-stone-300 hover:text-red-500 transition-colors p-1.5 rounded-lg hover:bg-red-50 opacity-0 group-hover:opacity-100'
+                                                    className='text-stone-300 hover:text-red-500 hover:bg-red-50 opacity-0 group-hover:opacity-100 p-1.5'
                                                 >
                                                     <Trash2 size={14} />
-                                                </button>
+                                                </Button>
                                             )}
                                         </td>
                                     </tr>

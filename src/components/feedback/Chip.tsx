@@ -13,7 +13,7 @@ import { clsx } from 'clsx';
 
 export interface ChipProps {
     children: React.ReactNode;
-    variant?: 'default' | 'primary' | 'warning' | 'success' | 'danger';
+    variant?: 'default' | 'primary' | 'warning' | 'success' | 'danger' | 'sync';
     className?: string;
     /** Optional color for a dot indicator (e.g. for projects) */
     dotColor?: string;
@@ -27,6 +27,7 @@ const chipVariants = {
     warning: 'bg-amber-50 text-amber-600 border border-amber-100',
     success: 'bg-emerald-50 text-emerald-600 border border-emerald-100',
     danger: 'bg-red-50 text-red-600 border border-red-100',
+    sync: 'bg-indigo-50 text-indigo-600 border border-indigo-100',
 };
 
 const roundedStyles = {

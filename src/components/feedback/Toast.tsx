@@ -1,13 +1,8 @@
-/**
- * Toast Component
- * 
- * Container for displaying toast notifications.
- */
-
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { clsx } from 'clsx';
 import { X, CheckCircle, AlertTriangle, Info, XCircle } from 'lucide-react';
+import { Button } from '../buttons';
 
 export type ToastVariant = 'info' | 'success' | 'warning' | 'error';
 
@@ -47,12 +42,14 @@ export const Toast: React.FC<ToastProps> = ({ toast, onDismiss }) => {
         >
             <IconComponent size={18} className={config.iconColor} />
             <span className="flex-1 text-sm font-medium">{toast.message}</span>
-            <button
+            <Button
+                variant="ghost"
+                size="icon"
                 onClick={() => onDismiss(toast.id)}
-                className="p-1 hover:bg-white/50 rounded transition-colors"
+                className="p-1 hover:bg-white/50"
             >
                 <X size={14} />
-            </button>
+            </Button>
         </motion.div>
     );
 };

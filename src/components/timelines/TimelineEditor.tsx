@@ -1,5 +1,6 @@
 import React from 'react';
 import { IconSelector, type IconOption } from '../inputs/IconSelector';
+import { Input } from '../inputs/Input';
 
 export interface TimelineEditorProps {
     start: string;
@@ -99,12 +100,13 @@ export const TimelineEditor: React.FC<TimelineEditorProps> = ({
                     <div className="w-0.5 flex-1 bg-stone-100 my-1" />
                 </div>
                 <div className="flex-1">
-                    <label className='text-[9px] md:text-[10px] font-black text-indigo-500 uppercase tracking-widest block mb-1 md:mb-2'>Event Start</label>
-                    <input 
-                        type="datetime-local" 
+                    <Input 
+                        type="datetime-local"
+                        label="Event Start"
                         value={start} 
                         onChange={(e) => onStartChange(e.target.value)} 
-                        className="w-full text-xs md:text-sm font-bold text-stone-700 bg-stone-50 rounded p-1.5 md:p-2 focus:bg-white focus:ring-2 focus:ring-indigo-100 outline-none transition-all" 
+                        variant="minimal"
+                        labelClassName="text-[9px] md:text-[10px] font-black text-indigo-500 uppercase tracking-widest"
                     />
                 </div>
             </div>
@@ -115,12 +117,13 @@ export const TimelineEditor: React.FC<TimelineEditorProps> = ({
                     <div className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-stone-300" />
                 </div>
                 <div className="flex-1">
-                    <label className='text-[9px] md:text-[10px] font-black text-stone-400 uppercase tracking-widest block mb-1 md:mb-2'>Event End</label>
-                    <input 
-                        type="datetime-local" 
+                    <Input 
+                        type="datetime-local"
+                        label="Event End"
                         value={end} 
                         onChange={(e) => onEndChange(e.target.value)} 
-                        className="w-full text-xs md:text-sm font-bold text-stone-700 bg-stone-50 rounded p-1.5 md:p-2 focus:bg-white focus:ring-2 focus:ring-indigo-100 outline-none transition-all" 
+                        variant="minimal"
+                        labelClassName="text-[9px] md:text-[10px] font-black text-stone-400 uppercase tracking-widest"
                     />
                 </div>
             </div>

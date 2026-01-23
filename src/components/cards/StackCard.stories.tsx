@@ -1,4 +1,3 @@
-import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { StackCard } from './StackCard';
 import { 
@@ -7,7 +6,8 @@ import {
     PileWinderCard, 
     PileFooterCard, 
     PileNowLine, 
-    PileSidebarLabel
+    PileSidebarLabel,
+    PileConnectorPath
 } from '../pile';
 import { Coffee, Briefcase, Zap } from 'lucide-react';
 
@@ -36,36 +36,60 @@ export const Default: Story = {
 };
 
 export const DailyPile: Story = {
-  render: (args) => {
-    const [isExpanded, setIsExpanded] = React.useState(args.isExpanded);
-    
+  render: () => {
     const items = [
       { id: 1, type: 'event', label: 'Morning Coffee', time: '08:00', rotation: -2, offsetX: -10, height: 120, color: 'bg-white' },
-      { id: 2, type: 'prep', label: 'Focus Prep', time: '08:45', rotation: 3, offsetX: 15, height: 80, color: 'bg-amber-50 border-amber-200' },
+      { 
+        id: 2, 
+        type: 'transition', 
+        label: 'Prep & Travel', 
+        time: '08:45', 
+        rotation: 3, 
+        offsetX: 15, 
+        height: 60, 
+        color: 'bg-gradient-to-r from-stone-50 to-amber-50/50',
+        travel: { mode: 'Drive', duration: 15 },
+        prep: { type: 'Pack', duration: 5 }
+      },
       { id: 3, type: 'event', label: 'Deep Work Session', time: '09:00', rotation: -1, offsetX: -5, height: 180, color: 'bg-white', active: true },
-      { id: 4, type: 'project', label: 'Project: Mind-Full', time: '11:00', rotation: 5, offsetX: 20, height: 140, color: 'bg-indigo-50 border-indigo-100' },
-      { id: 5, type: 'travel', label: 'Commute Home', time: '17:30', rotation: -4, offsetX: -15, height: 100, color: 'bg-[repeating-linear-gradient(45deg,white,white_10px,#f5f5f4_10px,#f5f5f4_20px)]' },
+      { 
+        id: 4, 
+        type: 'project', 
+        label: 'Project: Mind-Full', 
+        time: '11:00', 
+        rotation: 5, 
+        offsetX: 20, 
+        height: 285, 
+        color: 'bg-indigo-50 border-indigo-100',
+        sessionsCount: 12,
+        secondaryIcons: ['Architecture', 'Logic', 'Refactor']
+      },
+      { id: 5, type: 'travel', label: 'Commute Home', time: '17:30', rotation: 1, offsetX: -15, height: 100, color: 'bg-[repeating-linear-gradient(45deg,white,white_10px,#f5f5f4_10px,#f5f5f4_20px)]' },
     ];
+
+    const connectorPoints = items.map((item, idx) => ({
+        height: item.height,
+        top: items.slice(0, idx).reduce((acc, curr) => acc + curr.height + 24, 0),
+        offsetX: item.offsetX
+    }));
 
     return (
       <div className="p-10 bg-stone-50 min-h-screen">
         <div className="max-w-md mx-auto relative flex flex-col gap-4">
-          <div className="flex justify-between items-end mb-12">
-            <div>
-              <h1 className="text-2xl font-black text-stone-900">Daily Pile</h1>
-              <p className="text-sm text-stone-500">Your day, stacked.</p>
-            </div>
-            <button 
-              onClick={() => setIsExpanded(!isExpanded)}
-              className="px-4 py-2 bg-white border border-stone-200 rounded-xl text-sm font-bold text-stone-600 hover:bg-stone-50 transition-colors"
-            >
-              {isExpanded ? 'Stack It' : 'Expand All'}
-            </button>
+          <div className="mb-12">
+            <h1 className="text-2xl font-black text-stone-900">Daily Pile</h1>
+            <p className="text-sm text-stone-500">Your day, stacked.</p>
           </div>
 
-          <div className="relative" style={{ height: isExpanded ? '1000px' : '400px' }}>
+          <div className="relative" style={{ height: '1000px' }}>
+            <PileConnectorPath 
+                items={connectorPoints} 
+                centerX={224} 
+                className="opacity-50"
+            />
+
             {items.map((item, idx) => {
-                const targetTop = isExpanded ? items.slice(0, idx).reduce((acc, curr) => acc + curr.height + 24, 0) : idx * 8;
+                const targetTop = connectorPoints[idx].top;
                 
                 return (
                     <div key={item.id} className="relative">
@@ -76,10 +100,10 @@ export const DailyPile: Story = {
                             style={{ top: targetTop + (item.height / 2) - 20 }}
                         />
                         <StackCard
-                            isExpanded={isExpanded}
+                            isExpanded={true}
                             rotation={item.rotation}
                             offsetX={item.offsetX}
-                            zIndex={isExpanded ? idx : items.length - idx}
+                            zIndex={idx + 1}
                             active={item.active}
                             className="absolute inset-x-0 mx-auto w-full"
                             style={{ top: targetTop }}
@@ -100,14 +124,15 @@ export const DailyPile: Story = {
                                     start={new Date(new Date().setHours(11, 0))}
                                     totalMinutes={120}
                                     projectColor="#6366f1"
-                                    secondaryIcons={[<Zap size={12} key="1" />, <Coffee size={12} key="2" />]}
+                                    sessionsCount={item.sessionsCount}
+                                    secondaryIcons={item.secondaryIcons || [<Zap size={12} key="1" />, <Coffee size={12} key="2" />]}
                                 />
-                            ) : item.type === 'prep' || item.type === 'travel' ? (
+                            ) : item.type === 'prep' || item.type === 'travel' || item.type === 'transition' ? (
                                 <PileWinderCard 
                                     type={item.type as any}
                                     title={item.label}
-                                    travel={item.type === 'travel' ? { mode: 'Car', duration: 20 } : undefined}
-                                    prep={item.type === 'prep' ? { type: 'Focus', duration: 15 } : undefined}
+                                    travel={item.travel || (item.type === 'travel' ? { mode: 'Car', duration: 20 } : undefined)}
+                                    prep={item.prep || (item.type === 'prep' ? { type: 'Focus', duration: 15 } : undefined)}
                                 />
                             ) : (
                                 <div className="p-6 h-full flex items-center justify-center font-bold text-stone-400">
@@ -120,16 +145,12 @@ export const DailyPile: Story = {
             })}
             
             {/* Now Line & Footer */}
-            {isExpanded && (
-                <>
-                    <div className="absolute inset-x-0" style={{ top: '350px', zIndex: 100 }}>
-                        <PileNowLine />
-                    </div>
-                    <div className="absolute inset-x-0" style={{ top: '850px' }}>
-                        <PileFooterCard />
-                    </div>
-                </>
-            )}
+            <div className="absolute inset-x-0" style={{ top: '350px', zIndex: 100 }}>
+                <PileNowLine />
+            </div>
+            <div className="absolute inset-x-0" style={{ top: '850px' }}>
+                <PileFooterCard />
+            </div>
           </div>
         </div>
       </div>

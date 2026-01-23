@@ -12,6 +12,7 @@ This document provides instructions for AI agents on how to use correctly this d
 
 ### Inputs
 - `Input`: Standard text/email/password input.
+    - Use `variant="minimal"` for high-density layouts (e.g. timelines).
 - `Select`: Dropdown selection.
 - `Toggle`: Boolean switch.
 - `Slider`: Range selection.
@@ -21,16 +22,35 @@ This document provides instructions for AI agents on how to use correctly this d
 - `NumberInput`: Specialized for numeric values with unit suffixes.
 
 ### Feedback
-- `BreakdownBar`: Use to visualize a breakdown of a total value (e.g., time budgets, file sizes).
+- `BreakdownBar`: Use to visualize a breakdown of a total value (e.g. time budgets).
 - `Timer`: Visual countdown or stopwatch.
 - `Badge`/`Tag`: Status indicators.
+- `MetricBadge`: High-density metric display with icons (e.g. "15m").
 - `AlertBox`: For notifications and feedback.
+
+### Pile (Stack Layouts)
+- `PileActivityCard`: Large card for activities and projects.
+- `PileEventCard`: Card for scheduled events/appointments.
+- `PileWinderCard`: Visualizes transitions (travel, prep, maintenance).
+- `PileConnectorPath`: Renders a winding dotted line connecting cards in a stack.
+- `PileSidebarLabel`: Side-aligned time and location indicators.
+- `PileNowLine`: Visual indicator for the current time in the stack.
+- `PileFooterCard`: Closing card for the daily stack.
 
 ### Layout
 - `Section`: Boxed container with header.
 - `Modal`: Base for dialogs.
+- `DetailsPanel`: Flexible details layout with header, scrollable content, and footer.
 - `MetadataGrid`: Displaying key-value pairs.
-- `ActionFooter`: Standardized button placement at the bottom of views.
+- `StackCard`: The base animated container for pile items.
+- `ActionFooter`: Standardized button placement.
+
+## Implementation Patterns
+
+### Aesthetic Standards
+- **Border Radius**: Use `rounded-2xl` (md) or `rounded-3xl` (lg) for cards and panels. Avoid extreme rounding unless specified.
+- **Icon Mapping**: In `PileWinderCard`, use semantic keys like `drive/walking` for travel or `pack/coffee/focus` for prep to trigger appropriate icons.
+- **Dumb Components**: Pile components should remain "dumb" (e.g. `PileWinderCard` sessions prop accepts pre-rendered React nodes).
 
 ## Implementation Patterns
 

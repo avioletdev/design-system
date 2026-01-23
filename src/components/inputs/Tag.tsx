@@ -9,6 +9,7 @@ import React from 'react';
 import { clsx } from 'clsx';
 import { X } from 'lucide-react';
 import { type SemanticStyle, semanticStyles } from '../../tokens/colors';
+import { Button } from '../buttons';
 
 export interface TagProps {
     children: React.ReactNode;
@@ -78,15 +79,17 @@ export const Tag: React.FC<TagProps> = ({
             {icon && <span className="shrink-0">{icon}</span>}
             {children}
             {onDelete && (
-                <button
+                <Button
+                    variant="ghost"
+                    size="icon"
                     onClick={handleDelete}
                     className={clsx(
-                        'p-0.5 rounded-full transition-colors flex items-center justify-center',
+                        'p-0.5 rounded-full flex items-center justify-center',
                         variant === 'solid' ? 'hover:bg-white/20' : 'hover:bg-stone-100'
                     )}
                 >
                     <X size={deleteIconSizes[size]} />
-                </button>
+                </Button>
             )}
         </span>
     );

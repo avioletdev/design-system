@@ -44,7 +44,7 @@ type Story = StoryObj<typeof DetailsPanel>;
 export const ActivityDetails: Story = {
     render: () => (
         <div className="h-screen bg-stone-100 flex items-center justify-center p-8">
-            <div className="w-full max-w-2xl h-[600px] shadow-2xl rounded-[2rem] overflow-hidden">
+            <div className="w-full max-w-2xl h-[600px] shadow-2xl rounded-3xl overflow-hidden">
                 <DetailsPanel accentBarColor="#6366f1">
                     <DetailsPanelHeader 
                         title="Draft Technical Architecture"
@@ -135,7 +135,7 @@ export const ActivityDetails: Story = {
 export const GroupedSequence: Story = {
     render: () => (
         <div className="h-screen bg-stone-100 flex items-center justify-center p-8">
-            <div className="w-full max-w-2xl bg-white shadow-2xl rounded-[2.5rem] p-8">
+            <div className="w-full max-w-2xl bg-white shadow-2xl rounded-3xl p-8">
                 <GroupedTimelineViewer 
                     events={[
                         { id: 1, title: 'Morning Coffee', start: '2023-10-24T08:00:00', end: '2023-10-24T08:30:00', driver: 'coffee', icon: <Coffee size={14} /> },
@@ -182,4 +182,113 @@ export const SchedulingEditor: Story = {
             </div>
         );
     }
+};
+
+export const EditingDetails: Story = {
+    render: () => {
+        const [title, setTitle] = React.useState('Draft Technical Architecture');
+        const [notes, setNotes] = React.useState('Flesh out the relationship between the worker thread and the main scheduler.');
+        
+        return (
+            <div className="h-screen bg-stone-100 flex items-center justify-center p-8">
+                <div className="w-full max-w-2xl h-[600px] shadow-2xl rounded-3xl overflow-hidden">
+                    <DetailsPanel accentBarColor="#6366f1">
+                        <DetailsPanelHeader 
+                            title={title}
+                            isEditing={true}
+                            onTitleChange={setTitle}
+                            icon={<Briefcase size={32} />}
+                            chips={
+                                <>
+                                    <Chip variant="primary" dotColor="#6366f1">Project: MindFull</Chip>
+                                </>
+                            }
+                            actions={
+                                <Button variant="ghost" className="text-red-500 hover:bg-red-50">
+                                    <Trash2 size={20} />
+                                </Button>
+                            }
+                        />
+                        
+                        <DetailsPanelContent>
+                            {/* Editable Description */}
+                            <DescriptionSection 
+                                label="Notes & Context"
+                                value={notes}
+                                isEditing={true}
+                                onChange={setNotes}
+                            />
+
+                            {/* Metadata Grid (still visible in edit mode) */}
+                            <MetadataGrid>
+                                <MetadataField icon={<Calendar size={18} />} label="Date">
+                                    Today, Oct 24
+                                </MetadataField>
+                                <MetadataField icon={<Clock size={18} />} label="Time">
+                                    09:00 AM - 09:45 AM
+                                </MetadataField>
+                            </MetadataGrid>
+                        </DetailsPanelContent>
+
+                        <DetailsPanelFooter>
+                            <Button variant="ghost">Cancel</Button>
+                            <Button variant="save" className="gap-2">
+                                <CheckCircle2 size={18} />
+                                Save Changes
+                            </Button>
+                        </DetailsPanelFooter>
+                    </DetailsPanel>
+                </div>
+            </div>
+        );
+    },
+};
+
+export const GroupedDetails: Story = {
+    render: () => (
+        <div className="h-screen bg-stone-100 flex items-center justify-center p-8">
+            <div className="w-full max-w-2xl h-[600px] shadow-2xl rounded-3xl overflow-hidden">
+                <DetailsPanel accentBarColor="#10b981">
+                    <DetailsPanelHeader 
+                        title="3 Events"
+                        icon={<Calendar size={32} />}
+                        chips={
+                            <>
+                                <Chip variant="success" dotColor="#10b981">Grouped View</Chip>
+                                <Chip variant="default">Morning Block</Chip>
+                            </>
+                        }
+                    />
+                    
+                    <DetailsPanelContent>
+                        {/* Grouped Timeline View */}
+                        <div className="space-y-4">
+                            <h4 className="text-xs font-black uppercase tracking-widest text-stone-400">Events in This Group</h4>
+                            <GroupedTimelineViewer 
+                                events={[
+                                    { id: 1, title: 'Morning Coffee', start: '2023-10-24T08:00:00', end: '2023-10-24T08:30:00', driver: 'coffee', icon: <Coffee size={14} /> },
+                                    { id: 2, title: 'Email Triage', start: '2023-10-24T08:35:00', end: '2023-10-24T09:00:00', driver: 'work', icon: <Briefcase size={14} /> },
+                                    { id: 3, title: 'Deep Work Session', start: '2023-10-24T09:15:00', end: '2023-10-24T11:00:00', driver: 'focus', icon: <Play size={14} /> },
+                                ]}
+                            />
+                        </div>
+
+                        {/* Summary Metrics */}
+                        <div className="flex gap-2 pt-4 border-t border-stone-100">
+                            <MetricBadge icon={Clock} value="3h" variant="info" title="Total Duration" />
+                            <MetricBadge icon={CheckCircle2} value="Active" variant="success" />
+                        </div>
+                    </DetailsPanelContent>
+
+                    <DetailsPanelFooter>
+                        <Button variant="secondary" size="premium">View All</Button>
+                        <Button variant="primary" className="gap-2">
+                            <Play size={18} fill="currentColor" />
+                            Start Next
+                        </Button>
+                    </DetailsPanelFooter>
+                </DetailsPanel>
+            </div>
+        </div>
+    ),
 };

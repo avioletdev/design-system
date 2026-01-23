@@ -14,6 +14,10 @@ export interface MetricBadgeProps {
   variant?: 'default' | 'minimal' | 'warning' | 'success' | 'info';
   /** Additional CSS classes */
   className?: string;
+  /** Whether to uppercase the text */
+  uppercase?: boolean;
+  /** Icon size */
+  iconSize?: number;
 }
 
 /**
@@ -27,7 +31,9 @@ export const MetricBadge: React.FC<MetricBadgeProps> = ({
   value, 
   title, 
   variant = 'default',
-  className
+  className,
+  uppercase = false,
+  iconSize = 10
 }) => {
   const variantStyles = {
     default: "bg-stone-100 text-stone-600 border-stone-200",
@@ -40,12 +46,13 @@ export const MetricBadge: React.FC<MetricBadgeProps> = ({
   const content = (
     <span 
       className={clsx(
-        "shrink-0 inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded border transition-colors uppercase tracking-tight",
+        "shrink-0 inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded border transition-colors tracking-tight",
+        uppercase && "uppercase",
         variantStyles[variant],
         className
       )}
     >
-      <Icon size={10} />
+      <Icon size={iconSize} />
       <span>{value}</span>
     </span>
   );

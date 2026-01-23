@@ -41,7 +41,7 @@ export const DetailsPanelHeader: React.FC<DetailsPanelHeaderProps> = ({
             <div className="flex items-start justify-between gap-4 md:gap-6">
                 <div className="flex items-center gap-4 md:gap-5 flex-1 min-w-0">
                     {icon && (
-                         <div className="flex justify-center items-center w-12 h-12 md:w-16 md:h-16 rounded-[1.2rem] md:rounded-[1.5rem] shadow-sm bg-stone-50 text-stone-600 shrink-0">
+                         <div className="flex justify-center items-center w-12 h-12 md:w-16 md:h-16 rounded-xl md:rounded-2xl shadow-sm bg-stone-50 text-stone-600 shrink-0">
                             {icon}
                         </div>
                     )}

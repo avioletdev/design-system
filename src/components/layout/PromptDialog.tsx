@@ -8,6 +8,7 @@ import React, { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Info } from 'lucide-react';
 import { Button } from '../buttons';
+import { Input } from '../inputs/Input';
 
 export interface PromptDialogProps {
     open: boolean;
@@ -66,12 +67,12 @@ export const PromptDialog: React.FC<PromptDialogProps> = ({
                             </div>
                             <h3 className="text-xl font-bold text-stone-900 mb-2">{title}</h3>
                             <p className="text-stone-600">{message}</p>
-                            <input
+                            <Input
                                 type="text"
                                 value={value}
                                 onChange={(e) => setValue(e.target.value)}
                                 placeholder={placeholder}
-                                className="mt-4 w-full px-4 py-2 border-2 border-indigo-200 rounded-lg outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                                className="mt-4 w-full max-w-full"
                                 autoFocus
                                 onKeyDown={(e) => {
                                     if (e.key === 'Enter') handleConfirm();

@@ -1,6 +1,6 @@
 import React from 'react';
 import { clsx } from 'clsx';
-import { Activity, MapPin, CheckCircle2, Clock } from 'lucide-react';
+import { Activity, MapPin, CheckCircle2, Clock, Coffee, Car, Shirt } from 'lucide-react';
 import { MetricBadge } from '../feedback/MetricBadge';
 
 export interface PileWinderProps {
@@ -9,13 +9,31 @@ export interface PileWinderProps {
     isCompleted?: boolean;
     travel?: { mode: string; duration: number };
     prep?: { type: string; duration: number };
+    /** Session pills for maintenance mode - app renders these with tooltips/styles */
+    sessions?: React.ReactNode;
     className?: string;
 }
+
+const TRAVEL_ICONS: Record<string, any> = {
+    drive: Car,
+    driving: Car,
+    car: Car,
+    walk: MapPin,
+    walking: MapPin,
+};
+
+const PREP_ICONS: Record<string, any> = {
+    pack: Shirt,
+    packing: Shirt,
+    coffee: Coffee,
+    focus: Clock,
+};
 
 /**
  * PileWinderCard Component
  * 
  * Visualizes transitions, maintenance, or prep time between activities.
+ * For maintenance mode with sessions, pass pre-rendered session pills.
  */
 export const PileWinderCard: React.FC<PileWinderProps> = ({
     type,
@@ -23,9 +41,14 @@ export const PileWinderCard: React.FC<PileWinderProps> = ({
     isCompleted,
     travel,
     prep,
+    sessions,
     className
 }) => {
     const isTransition = type === 'transition';
+    const isCombinedWinder = isTransition || (type === 'maintenance' && sessions);
+
+    const TravelIcon = (travel?.mode && TRAVEL_ICONS[travel.mode.toLowerCase()]) || MapPin;
+    const PrepIcon = (prep?.type && PREP_ICONS[prep.type.toLowerCase()]) || Clock;
 
     return (
         <div className={clsx(
@@ -36,30 +59,44 @@ export const PileWinderCard: React.FC<PileWinderProps> = ({
             type === 'maintenance' && "bg-gradient-to-r from-emerald-50/40 to-teal-50/40 border-emerald-100",
             className
         )}>
-            {isTransition ? (
-                <div className="flex items-center gap-2 md:gap-3 w-full">
-                    <div className="p-1.5 md:p-2 bg-white rounded-lg shadow-sm border border-stone-100 shrink-0">
-                        <Activity className="w-3.5 h-3.5 md:w-4 md:h-4 text-stone-400" />
+            {/* Combined Transition Layout & Merged Maintenance */}
+            {isCombinedWinder ? (
+                <div className="flex items-center gap-2 md:gap-3 w-full h-full">
+                    <div className="p-1.5 md:p-2 bg-white rounded-lg shadow-sm border border-stone-100 shrink-0 self-center">
+                        {isTransition ? (
+                            <Activity className="w-3.5 h-3.5 md:w-4 md:h-4 text-stone-400" />
+                        ) : (
+                            <Coffee className="w-3.5 h-3.5 md:w-4 md:h-4 text-stone-400" />
+                        )}
                     </div>
                     
-                    <div className="flex-1 flex flex-wrap items-center gap-1.5 md:gap-2 overflow-hidden">
-                        {travel && (
-                            <MetricBadge 
-                                icon={MapPin}
-                                value={`${travel.duration}m`}
-                                title={travel.mode}
-                                variant="minimal"
-                                className="h-5 md:h-6"
-                            />
-                        )}
-                        {prep && (
-                            <MetricBadge 
-                                icon={Clock}
-                                value={`${prep.duration}m`}
-                                title={prep.type}
-                                variant="warning"
-                                className="h-5 md:h-6"
-                            />
+                    <div className="flex-1 flex flex-wrap items-center gap-1.5 md:gap-2 content-center h-full overflow-hidden">
+                        {isTransition ? (
+                            <>
+                                {travel && (
+                                    <MetricBadge 
+                                        icon={TravelIcon}
+                                        value={`${travel.duration}m`}
+                                        title={travel.mode}
+                                        variant="default"
+                                        iconSize={12}
+                                        className="h-5 md:h-6"
+                                    />
+                                )}
+                                {prep && (
+                                    <MetricBadge 
+                                        icon={PrepIcon}
+                                        value={`${prep.duration}m`}
+                                        title={prep.type}
+                                        variant="warning"
+                                        iconSize={12}
+                                        className="h-5 md:h-6"
+                                    />
+                                )}
+                            </>
+                        ) : (
+                            /* Maintenance Pills - rendered by app with tooltips */
+                            sessions
                         )}
                     </div>
                 </div>
@@ -78,6 +115,7 @@ export const PileWinderCard: React.FC<PileWinderProps> = ({
                 </div>
             )}
             
+            {/* Dots or Check */}
             <div className="flex gap-1 shrink-0 ml-1.5 md:ml-2">
                 {isCompleted ? <CheckCircle2 className="w-3.5 h-3.5 md:w-4 md:h-4 text-emerald-500" /> : (
                     <>

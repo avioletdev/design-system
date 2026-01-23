@@ -47,7 +47,7 @@ export const StackCard: React.FC<StackCardProps> = ({
             mass: 0.8
         }}
         className={clsx(
-            'bg-white rounded-[2rem] md:rounded-[3.5rem] border shadow-2xl cursor-pointer transition-shadow',
+            'bg-white rounded-2xl md:rounded-[2rem] border shadow-2xl cursor-pointer transition-shadow',
             active ? 'border-indigo-500 ring-4 ring-indigo-500/10' : 'border-stone-100',
             isExpanded ? 'hover:shadow-indigo-500/10' : 'hover:brightness-95',
             className
