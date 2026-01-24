@@ -9,6 +9,7 @@ import { ProgressBar } from '../feedback/ProgressBar';
 
 const meta: Meta = {
     title: 'Views/MagicFill',
+    tags: ['autodocs'],
     parameters: {
         layout: 'fullscreen',
     },

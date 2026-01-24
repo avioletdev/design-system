@@ -5,6 +5,7 @@ import { Clock, CheckCircle2, Car, Coffee } from 'lucide-react';
 
 const meta: Meta = {
     title: 'Feedback/Badges',
+    tags: ['autodocs'],
 };
 
 export default meta;

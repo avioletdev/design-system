@@ -9,6 +9,7 @@ import { Sun, Sparkles, Book, User, Settings, Database, Calendar, Wand2 } from '
 
 const meta: Meta = {
     title: 'Views/OnboardingTour',
+    tags: ['autodocs'],
     parameters: {
         layout: 'fullscreen',
     },
@@ -87,8 +88,10 @@ const OnboardingTourMock = () => {
                     <WelcomeHero 
                         title="Focus On What Matters"
                         subtitle="You have 3 high-impact tasks today. Ready to start?"
-                        icon={<Sun size={32} />}
-                        onActionClick={() => {}}
+                        icon={Sun}
+                        actions={[{ label: 'Start', onClick: () => {} }]}
+                        isOpen={false}
+                        onBackdropClick={() => setIsTourOpen(false)}
                     />
                 </div>
 

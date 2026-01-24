@@ -6,6 +6,7 @@ import { Button } from '../buttons/Button';
 
 const meta: Meta = {
     title: 'Views/Sprint',
+    tags: ['autodocs'],
     parameters: {
         layout: 'fullscreen',
     },

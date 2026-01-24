@@ -33,6 +33,7 @@ import {
 const meta: Meta<typeof DetailsPanel> = {
     title: 'Details/DetailsPanel',
     component: DetailsPanel,
+    tags: ['autodocs'],
     parameters: {
         layout: 'fullscreen',
     },

@@ -105,23 +105,23 @@ export const UserMenu: React.FC<UserMenuProps> = ({
                         initial={{ opacity: 0, scale: 0.95, y: -10 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95, y: -10 }}
-                        className="absolute right-0 top-full mt-2 w-64 bg-white rounded-xl shadow-xl border border-stone-200 overflow-hidden z-50"
+                        className="absolute right-0 top-full mt-2 w-72 bg-white rounded-2xl shadow-2xl border border-stone-200 overflow-hidden z-50 px-1 py-1"
                     >
                         {/* User Info */}
                         <div className="p-4 bg-gradient-to-br from-indigo-50 to-white border-b border-stone-100">
-                            <p className="font-bold text-stone-900">{name}</p>
-                            {email && <p className="text-xs text-stone-500">{email}</p>}
+                            <p className="font-bold text-stone-900 leading-tight">{name}</p>
+                            {email && <p className="text-xs text-stone-500 mt-1 font-medium">{email}</p>}
                         </div>
 
                         {/* Stats */}
                         {stats && (
-                            <div className="p-3 border-b border-stone-100">
+                            <div className="p-4 border-b border-stone-100">
                                 {stats}
                             </div>
                         )}
 
                         {/* Actions */}
-                        <div className="p-2">
+                        <div className="p-2 pt-2 space-y-1">
                             {actions.map((action) => (
                                 <button
                                     key={action.id}
@@ -130,14 +130,19 @@ export const UserMenu: React.FC<UserMenuProps> = ({
                                         setIsOpen(false);
                                     }}
                                     className={clsx(
-                                        'w-full flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-sm',
+                                        'w-full flex items-center gap-4 px-4 py-3 rounded-2xl transition-all text-sm font-bold',
                                         action.variant === 'danger'
                                             ? 'text-red-600 hover:bg-red-50'
-                                            : 'text-stone-700 hover:bg-stone-100'
+                                            : 'text-stone-700 hover:bg-stone-50'
                                     )}
                                 >
-                                    {action.icon}
-                                    <span className="font-medium">{action.label}</span>
+                                    <span className={clsx(
+                                        "p-2.5 rounded-xl transition-colors shrink-0",
+                                        action.variant === 'danger' ? "bg-red-100/50 text-red-500" : "bg-stone-100 text-stone-400"
+                                    )}>
+                                        {action.icon}
+                                    </span>
+                                    <span>{action.label}</span>
                                 </button>
                             ))}
                         </div>

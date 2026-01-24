@@ -7,6 +7,7 @@ import { Layers, Plus, Target } from 'lucide-react';
 
 const meta: Meta = {
     title: 'Views/Backlog',
+    tags: ['autodocs'],
     parameters: {
         layout: 'fullscreen',
     },

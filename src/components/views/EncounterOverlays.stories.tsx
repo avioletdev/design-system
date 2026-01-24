@@ -7,6 +7,7 @@ import { Coffee, Check, X, Clock, Zap, Flame, Trophy } from 'lucide-react';
 
 const meta: Meta = {
     title: 'Views/EncounterOverlays',
+    tags: ['autodocs'],
     parameters: {
         layout: 'fullscreen',
     },
@@ -15,7 +16,7 @@ const meta: Meta = {
 export default meta;
 
 const EncountersMock = () => {
-    const [activeOverlay, setActiveOverlay] = useState<'none' | 'break' | 'quest'>('none');
+    const [activeOverlay, setActiveOverlay] = useState<'none' | 'break' | 'quest' | 'focus'>('none');
     const [seconds, setSeconds] = useState(0);
     const [isReminderOpen, setIsReminderOpen] = useState(false);
 
@@ -54,22 +55,31 @@ const EncountersMock = () => {
 
                 <Button 
                     variant="primary" 
-                    className="h-32 rounded-3xl bg-violet-600 shadow-xl shadow-violet-100 flex flex-col items-center justify-center gap-2"
+                    className="h-32 rounded-3xl bg-fuchsia-600 shadow-xl shadow-fuchsia-100 flex flex-col items-center justify-center gap-2"
                     onClick={() => setActiveOverlay('quest')}
                 >
-                    <Zap size={32} />
+                    <Trophy size={32} />
                     <span className="font-black text-xl">Active Quest</span>
                 </Button>
-            </div>
 
-            <div className="pt-8 w-full max-w-xs">
                 <Button 
-                    variant="secondary" 
-                    className="w-full rounded-2xl border-stone-200"
-                    onClick={() => setIsReminderOpen(!isReminderOpen)}
+                    variant="primary" 
+                    className="h-32 rounded-3xl bg-indigo-600 shadow-xl shadow-indigo-100 flex flex-col items-center justify-center gap-2"
+                    onClick={() => setActiveOverlay('focus')}
                 >
-                    {isReminderOpen ? 'Hide Reminder' : 'Show Reminder Banner'}
+                    <Zap size={32} />
+                    <span className="font-black text-xl">Deep Work</span>
                 </Button>
+
+                <div className="bg-white rounded-3xl p-4 border border-stone-200 flex flex-col items-center justify-center gap-2">
+                    <Button 
+                        variant="secondary" 
+                        className="w-full rounded-2xl border-stone-200"
+                        onClick={() => setIsReminderOpen(!isReminderOpen)}
+                    >
+                        {isReminderOpen ? 'Hide Reminder' : 'Show Reminder'}
+                    </Button>
+                </div>
             </div>
 
             <ImmersiveOverlay 
@@ -78,6 +88,7 @@ const EncountersMock = () => {
                 subtitle="Go stretch and grab some water."
                 icon={<Coffee size={64} className="text-emerald-100" />}
                 timer={formatTime(seconds)}
+                badge="Personal Maintenance"
                 themeColor="emerald"
                 primaryAction={{
                     label: "I'm Back",
@@ -97,6 +108,7 @@ const EncountersMock = () => {
                 subtitle="Extra 2 components for a multiplier bonus!"
                 icon={<Trophy size={64} className="text-fuchsia-100" />}
                 timer={formatTime(seconds)}
+                badge={<span className="flex items-center gap-1"><Flame size={14} className="text-amber-400" /> Active Quest</span>}
                 themeColor="violet"
                 primaryAction={{
                     label: "Complete Quest",
@@ -110,10 +122,30 @@ const EncountersMock = () => {
                 }}
             >
                 <div className="mt-8 flex items-center justify-center gap-2 text-yellow-300 font-black tracking-widest uppercase text-sm">
-                    <Flame size={18} />
+                    <Zap size={18} />
                     <span>Reward: +250 XP</span>
                 </div>
             </ImmersiveOverlay>
+
+            <ImmersiveOverlay 
+                isOpen={activeOverlay === 'focus'}
+                title="Deep Work Flow"
+                subtitle="No notifications, just pure creation."
+                icon={<Zap size={64} className="text-indigo-100" />}
+                timer={formatTime(seconds)}
+                badge="Productivity Boost"
+                themeColor="indigo"
+                primaryAction={{
+                    label: "Complete Session",
+                    onClick: () => setActiveOverlay('none'),
+                    icon: <Check size={24} />
+                }}
+                secondaryAction={{
+                    label: "Pause",
+                    onClick: () => setActiveOverlay('none'),
+                    icon: <Clock size={20} />
+                }}
+            />
 
             <ReminderBanner 
                 isOpen={isReminderOpen}
@@ -134,6 +166,48 @@ const EncountersMock = () => {
     );
 };
 
-export const Default: StoryObj = {
+export const InteractiveDemo: StoryObj = {
     render: () => <EncountersMock />,
+};
+
+export const BreakVersion: StoryObj = {
+    args: {
+        isOpen: true,
+        title: "Time to Unwind",
+        subtitle: "Go stretch and grab some water.",
+        icon: <Coffee size={64} className="text-emerald-100" />,
+        timer: "04:20",
+        badge: "Personal Maintenance",
+        themeColor: "emerald",
+        primaryAction: { label: "I'm Back", onClick: () => {} },
+    },
+    render: (args: any) => <ImmersiveOverlay {...args} />
+};
+
+export const QuestVersion: StoryObj = {
+    args: {
+        isOpen: true,
+        title: "Quest Active",
+        subtitle: "Finish the extraction to win.",
+        icon: <Trophy size={64} className="text-fuchsia-100" />,
+        timer: "12:45",
+        badge: "Active Quest",
+        themeColor: "violet",
+        primaryAction: { label: "Complete", onClick: () => {} },
+    },
+    render: (args: any) => <ImmersiveOverlay {...args} />
+};
+
+export const FocusVersion: StoryObj = {
+    args: {
+        isOpen: true,
+        title: "Deep Work Flow",
+        subtitle: "No notifications, just pure creation.",
+        icon: <Zap size={64} className="text-indigo-100" />,
+        timer: "45:00",
+        badge: "Productivity Boost",
+        themeColor: "indigo",
+        primaryAction: { label: "End Session", onClick: () => {} },
+    },
+    render: (args: any) => <ImmersiveOverlay {...args} />
 };

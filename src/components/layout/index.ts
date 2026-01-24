@@ -1,4 +1,5 @@
 export * from './Modal';
+export * from './Drawer';
 export * from './ConfirmDialog';
 export * from './PromptDialog';
 export * from './Metadata';

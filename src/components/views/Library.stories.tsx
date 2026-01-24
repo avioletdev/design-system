@@ -10,6 +10,7 @@ import { Book, Plus, Clock, Sparkles, ArrowRight, CheckCircle2, Archive, Trash2 
 
 const meta: Meta = {
     title: 'Views/Library',
+    tags: ['autodocs'],
     parameters: {
         layout: 'fullscreen',
     },

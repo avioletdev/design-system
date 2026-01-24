@@ -1,5 +1,5 @@
 {
-  "name": "@aviolet/design-system",
+  "name": "@avioletdev/design-system",
   "version": "0.1.0",
   "type": "module",
   "main": "./dist/index.js",

@@ -6,6 +6,7 @@ import { Book, Archive, Plus } from 'lucide-react';
 const meta: Meta<typeof TabSwitcher> = {
     title: 'Navigation/TabSwitcher',
     component: TabSwitcher,
+    tags: ['autodocs'],
     parameters: {
         layout: 'centered',
     },

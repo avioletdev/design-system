@@ -14,6 +14,8 @@ export interface ImmersiveOverlayProps {
     icon?: React.ReactNode;
     /** Timer or duration display element */
     timer?: React.ReactNode;
+    /** Optional badge text or element (e.g. "Active Quest") */
+    badge?: React.ReactNode;
     /** Primary action button props */
     primaryAction: {
         label: string;
@@ -39,24 +41,32 @@ const themeStyles = {
         glow: 'bg-emerald-500',
         text: 'text-emerald-50',
         iconBg: 'bg-white/10',
+        badgeBg: 'bg-black/20',
+        badgeText: 'text-emerald-100',
     },
     violet: {
         bg: 'bg-violet-900/95',
         glow: 'bg-fuchsia-500',
         text: 'text-violet-50',
         iconBg: 'bg-white/10',
+        badgeBg: 'bg-black/20',
+        badgeText: 'text-fuchsia-100',
     },
     indigo: {
         bg: 'bg-indigo-900/95',
         glow: 'bg-indigo-500',
         text: 'text-indigo-50',
         iconBg: 'bg-white/10',
+        badgeBg: 'bg-black/20',
+        badgeText: 'text-indigo-100',
     },
     stone: {
         bg: 'bg-stone-900/95',
         glow: 'bg-stone-500',
         text: 'text-stone-50',
         iconBg: 'bg-white/10',
+        badgeBg: 'bg-white/10',
+        badgeText: 'text-stone-100',
     }
 };
 
@@ -73,6 +83,7 @@ export const ImmersiveOverlay: React.FC<ImmersiveOverlayProps> = ({
     subtitle,
     icon,
     timer,
+    badge,
     primaryAction,
     secondaryAction,
     themeColor = 'indigo',
@@ -94,19 +105,47 @@ export const ImmersiveOverlay: React.FC<ImmersiveOverlayProps> = ({
                         className
                     )}
                 >
-                    {/* Breathing Background Effect */}
-                    <motion.div 
-                        animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.1, 0.3] }}
-                        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                        className={clsx(
-                            "absolute inset-0 rounded-full blur-[140px] pointer-events-none opacity-20",
-                            theme.glow
+                    {/* Background Effects */}
+                    <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                        {/* Rotating Gradient for Quest (Violet) */}
+                        {themeColor === 'violet' && (
+                            <motion.div 
+                                animate={{ rotate: 360 }}
+                                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                                className="absolute -top-1/2 -left-1/2 w-[200%] h-[200%] bg-[conic-gradient(from_0deg,transparent_0deg,rgba(139,92,246,0.1)_180deg,transparent_360deg)] opacity-30"
+                            />
                         )}
-                        style={{ transform: 'translate(-50%, -50%)', top: '50%', left: '50%', width: '70vw', height: '70vw' }}
-                    />
 
-                    <div className="relative z-10 flex flex-col items-center max-w-md w-full p-8 text-center space-y-12">
+                        {/* Breathing Background Effect */}
+                        <motion.div 
+                            animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.1, 0.3] }}
+                            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                            className={clsx(
+                                "absolute inset-0 rounded-full blur-[140px] pointer-events-none",
+                                theme.glow
+                            )}
+                            style={{ transform: 'translate(-50%, -50%)', top: '50%', left: '50%', width: '70vw', height: '70vw' }}
+                        />
+                    </div>
+
+                    <div className="relative z-10 flex flex-col items-center max-w-lg w-full p-8 text-center space-y-10">
                         
+                        {/* Header: Badge */}
+                        {badge && (
+                            <motion.div 
+                                initial={{ y: -50, opacity: 0 }}
+                                animate={{ y: 0, opacity: 1 }}
+                                className={clsx(
+                                    "flex items-center gap-2 mb-2 backdrop-blur-md px-5 py-2 rounded-full border border-white/10",
+                                    theme.badgeBg
+                                )}
+                            >
+                                <span className={clsx("text-xs font-black tracking-widest uppercase", theme.badgeText)}>
+                                    {badge}
+                                </span>
+                            </motion.div>
+                        )}
+
                         {/* Central Icon */}
                         {icon && (
                             <motion.div 
@@ -114,7 +153,7 @@ export const ImmersiveOverlay: React.FC<ImmersiveOverlayProps> = ({
                                 animate={{ scale: 1, rotate: 0 }}
                                 transition={{ type: "spring", stiffness: 200, damping: 20 }}
                                 className={clsx(
-                                    "p-10 rounded-[2.5rem] backdrop-blur-2xl border border-white/20 shadow-2xl",
+                                    "p-10 rounded-[3rem] backdrop-blur-2xl border border-white/20 shadow-2xl",
                                     theme.iconBg
                                 )}
                             >
@@ -147,7 +186,7 @@ export const ImmersiveOverlay: React.FC<ImmersiveOverlayProps> = ({
                                     initial={{ opacity: 0, scale: 0.9 }}
                                     animate={{ opacity: 1, scale: 1 }}
                                     transition={{ delay: 0.4 }}
-                                    className="text-5xl font-mono font-black tracking-widest mt-6"
+                                    className="text-6xl font-mono font-black tracking-widest mt-8 flex items-center justify-center gap-4"
                                 >
                                     {timer}
                                 </motion.div>
@@ -156,12 +195,12 @@ export const ImmersiveOverlay: React.FC<ImmersiveOverlayProps> = ({
                         </div>
 
                         {/* Actions */}
-                        <div className="flex flex-col sm:flex-row gap-4 w-full pt-4">
+                        <div className="grid grid-cols-2 gap-4 w-full pt-6">
                             {secondaryAction && (
                                 <Button
                                     variant="ghost"
                                     onClick={secondaryAction.onClick}
-                                    className="flex-1 py-6 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all font-bold text-white/70"
+                                    className="flex-1 py-7 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all font-bold text-white/70"
                                 >
                                     {secondaryAction.icon && <span className="mr-2">{secondaryAction.icon}</span>}
                                     {secondaryAction.label}
@@ -170,7 +209,10 @@ export const ImmersiveOverlay: React.FC<ImmersiveOverlayProps> = ({
                             <Button
                                 variant="primary"
                                 onClick={primaryAction.onClick}
-                                className="flex-1 py-6 rounded-2xl bg-white text-stone-900 hover:bg-stone-50 transition-all font-black text-xl shadow-2xl shadow-black/20"
+                                className={clsx(
+                                    "py-7 rounded-2xl bg-white text-stone-900 hover:bg-stone-50 transition-all font-black text-xl shadow-2xl shadow-black/20",
+                                    !secondaryAction && "col-span-2"
+                                )}
                             >
                                 {primaryAction.icon && <span className="mr-2">{primaryAction.icon}</span>}
                                 {primaryAction.label}

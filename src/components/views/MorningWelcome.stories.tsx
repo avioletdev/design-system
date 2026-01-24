@@ -5,6 +5,7 @@ import { Sun, Sparkles, ArrowRight } from 'lucide-react';
 const meta: Meta<typeof WelcomeHero> = {
     title: 'Views/MorningWelcome',
     component: WelcomeHero,
+    tags: ['autodocs'],
     parameters: {
         layout: 'fullscreen',
     },

@@ -8,6 +8,7 @@ import { Button } from '../buttons/Button';
 const meta: Meta<typeof WorkItemCard> = {
     title: 'Cards/WorkItemCard',
     component: WorkItemCard,
+    tags: ['autodocs'],
     parameters: {
         layout: 'centered',
     },

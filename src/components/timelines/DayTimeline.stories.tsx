@@ -7,6 +7,7 @@ import { Clock } from 'lucide-react';
 const meta: Meta<typeof DayTimeline> = {
     title: 'Timelines/DayTimeline',
     component: DayTimeline,
+    tags: ['autodocs'],
     parameters: {
         layout: 'fullscreen',
     },
