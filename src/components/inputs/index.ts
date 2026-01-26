@@ -12,3 +12,4 @@ export { ResponsiveSlider, type ResponsiveSliderProps } from './ResponsiveSlider
 export { AudioSelector, type AudioSelectorProps } from './AudioSelector';
 export { IconSelector, type IconSelectorProps, type IconOption } from './IconSelector';
 export { IntentionList, type IntentionListProps, type IntentionItem } from './IntentionList';
+export { DropZone, type DropZoneProps } from './DropZone';

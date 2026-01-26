@@ -1,5 +1,5 @@
 {
-  "name": "@avioletdev/design-system",
+  "name": "@mind-full/design-system",
   "version": "0.1.0",
   "type": "module",
   "main": "./dist/index.js",
@@ -36,6 +36,7 @@
     "date-fns": "^4.1.0",
     "framer-motion": "^12.0.0",
     "lucide-react": "^0.556.0",
+    "react-dropzone": "^14.2.3",
     "storybook": "^10.2.0",
     "tailwind-merge": "^3.0.0"
   },

@@ -9,3 +9,4 @@ export * from './Tooltip';
 export * from './ProgressBar';
 export * from './StatCard';
 export * from './ReminderBanner';
+export * from './ReferencePill';
